@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Medical Report Summarizer</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>Medical Report Summarizer</h1>
+      <p class="subtitle">Attach annual check-up .docx reports. Get a per-patient summary and an age-group trend summary, each as a PDF.</p>
+    </header>
+
+    <section class="panel form-panel">
+      <label for="fileInput">Check-up reports (.docx)</label>
+      <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Choose or drop .docx files">
+        <p>Drag and drop .docx files here, or click to browse</p>
+        <input type="file" id="fileInput" accept=".docx" multiple hidden />
+      </div>
+
+      <div id="filePreview" class="scan-preview" hidden>
+        <h3></h3>
+        <ul id="fileList"></ul>
+      </div>
+
+      <div class="button-row">
+        <button id="generateBtn" disabled>Generate Summaries</button>
+      </div>
+      <span id="status" class="status"></span>
+    </section>
+
+    <section class="panel results-panel" id="resultsPanel" hidden>
+      <h2>Results (<span id="resultCount">0</span> patients)</h2>
+
+      <div class="downloads">
+        <a id="patientPdfLink" href="#" download>Download Patient Summaries PDF</a>
+        <a id="ageTrendPdfLink" href="#" download>Download Age Trend Summary PDF</a>
+      </div>
+
+      <div id="errorsBlock" class="errors-block" hidden>
+        <h3>Issues encountered</h3>
+        <ul id="errorsList"></ul>
+      </div>
+
+      <h3>Age Bands</h3>
+      <table id="ageBandTable">
+        <thead><tr><th>Band</th><th>Patients</th><th>Avg BMI</th><th>Elevated BP</th><th>Elevated Cholesterol</th><th>Elevated Glucose</th></tr></thead>
+        <tbody id="ageBandBody"></tbody>
+      </table>
+
+      <h3>Patients</h3>
+      <table id="patientTable">
+        <thead><tr><th>Name</th><th>ID</th><th>Age</th><th>Key Flags</th></tr></thead>
+        <tbody id="patientBody"></tbody>
+      </table>
+    </section>
+
+    <section class="panel ask-panel">
+      <h2>Ask about patient reports</h2>
+      <p class="subtitle">Answers are retrieved from <code>patient_folder/</code> — only the most relevant visit records are sent to the model, not every report on file.</p>
+      <div class="button-row">
+        <input type="text" id="askInput" placeholder="e.g. Which patients have elevated LDL cholesterol in their latest visit?" />
+        <button id="askBtn">Ask</button>
+      </div>
+      <span id="askStatus" class="status"></span>
+
+      <div id="askResult" class="ask-result" hidden>
+        <p id="askAnswer"></p>
+        <p id="askMeta" class="ask-meta"></p>
+        <ul id="askSources" class="ask-sources"></ul>
+      </div>
+    </section>
+  </div>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+.env
+__pycache__/
+*.pyc
+generated/*.pdf
+generated/uploads/
+generated/rag_index.json
+patient_folder/
+logs/

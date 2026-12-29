@@ -1,0 +1,520 @@
+{
+  "age_band_summaries": [
+    {
+      "aggregate_stats": {
+        "average_bmi": 24.4,
+        "patient_count": 5,
+        "pct_elevated_blood_pressure": 80.0,
+        "pct_elevated_cholesterol": 60.0,
+        "pct_elevated_fasting_glucose": 100.0
+      },
+      "band": "20-29",
+      "notable_patterns": [
+        "100% elevated fasting glucose",
+        "80% elevated blood pressure",
+        "60% elevated cholesterol"
+      ],
+      "patient_count": 5,
+      "trend_summary": "In the 20-29 age band, there is a concerning prevalence of elevated health metrics among patients. Notably, 100% of patients have elevated fasting glucose levels, indicating potential issues with glucose metabolism. Additionally, 80% of patients exhibit elevated blood pressure, and 60% have elevated cholesterol levels, suggesting a need for targeted interventions in this demographic."
+    },
+    {
+      "aggregate_stats": {
+        "average_bmi": 24.5,
+        "patient_count": 5,
+        "pct_elevated_blood_pressure": 100.0,
+        "pct_elevated_cholesterol": 40.0,
+        "pct_elevated_fasting_glucose": 60.0
+      },
+      "band": "30-39",
+      "notable_patterns": [
+        "100% elevated blood pressure",
+        "60% elevated fasting glucose",
+        "40% elevated cholesterol",
+        "Diverse BMI levels"
+      ],
+      "patient_count": 5,
+      "trend_summary": "In the 30-39 age band, all patients exhibit elevated blood pressure, indicating a significant health concern within this group. Additionally, 60% of patients show elevated fasting glucose levels, suggesting potential risks for metabolic issues. The average BMI is within a normal range, but individual cases reveal a mix of both underweight and overweight patients, highlighting a diverse health profile. Elevated cholesterol levels are present in 40% of the patients, which may warrant further monitoring."
+    },
+    {
+      "aggregate_stats": {
+        "average_bmi": 24.3,
+        "patient_count": 7,
+        "pct_elevated_blood_pressure": 100.0,
+        "pct_elevated_cholesterol": 28.6,
+        "pct_elevated_fasting_glucose": 57.1
+      },
+      "band": "40-49",
+      "notable_patterns": [
+        "100% elevated blood pressure",
+        "57.1% elevated fasting glucose",
+        "28.6% elevated cholesterol"
+      ],
+      "patient_count": 7,
+      "trend_summary": "In the 40-49 age band, all patients (100%) exhibit elevated blood pressure, indicating a significant concern for hypertension within this group. Additionally, over half of the patients (57.1%) show elevated fasting glucose levels, suggesting potential issues with glucose metabolism. The average BMI of 24.3 indicates that while most patients are within a healthy weight range, there are individuals with elevated BMI values that may require attention."
+    },
+    {
+      "aggregate_stats": {
+        "average_bmi": 25.6,
+        "patient_count": 9,
+        "pct_elevated_blood_pressure": 66.7,
+        "pct_elevated_cholesterol": 33.3,
+        "pct_elevated_fasting_glucose": 55.6
+      },
+      "band": "50-59",
+      "notable_patterns": [
+        "High prevalence of elevated blood pressure",
+        "Significant fasting glucose elevation",
+        "Multiple patients with elevated cholesterol",
+        "Several patients with high triglycerides"
+      ],
+      "patient_count": 9,
+      "trend_summary": "In the 50-59 age band, there is a notable prevalence of elevated blood pressure, affecting 66.7% of patients, along with a significant proportion experiencing elevated fasting glucose levels at 55.6%. The average BMI of this group is 25.6, indicating a generally healthy weight status, although some individuals have BMI values above the normal range. Additionally, 33.3% of patients show elevated cholesterol levels, highlighting a need for monitoring and potential intervention."
+    },
+    {
+      "aggregate_stats": {
+        "average_bmi": 28.5,
+        "patient_count": 5,
+        "pct_elevated_blood_pressure": 100.0,
+        "pct_elevated_cholesterol": 60.0,
+        "pct_elevated_fasting_glucose": 40.0
+      },
+      "band": "60+",
+      "notable_patterns": [
+        "100% elevated blood pressure",
+        "60% elevated cholesterol",
+        "40% elevated fasting glucose"
+      ],
+      "patient_count": 5,
+      "trend_summary": "In the 60+ age band, all patients exhibit elevated blood pressure, indicating a significant health concern in this group. Additionally, 60% of patients have elevated cholesterol levels, while 40% show elevated fasting glucose. The average BMI is 28.5, suggesting a prevalence of overweight individuals within this cohort."
+    }
+  ],
+  "age_trend_pdf_url": "/api/download/age_trend_summary.pdf",
+  "parse_errors": [],
+  "patient_count": 31,
+  "patient_pdf_url": "/api/download/patient_summaries.pdf",
+  "patient_summaries": [
+    {
+      "gender": "Male",
+      "key_flags": [
+        "Blood pressure above range (129/76 mmHg)",
+        "Total cholesterol above range (211 mg/dL)",
+        "LDL cholesterol above range (138 mg/dL)",
+        "Triglycerides above range (164 mg/dL)",
+        "Temperature above range (99.1 \u00b0F)"
+      ],
+      "latest_age": "42 years",
+      "patient_id": "PT-11263",
+      "patient_name": "Radha Raman",
+      "source_file": "PT-11263.docx",
+      "summary_text": "Over the course of three annual visits, the patient's health trajectory shows an overall improvement in weight and BMI, moving from obese to normal classification. However, blood pressure and cholesterol levels have fluctuated, with current readings indicating elevated blood pressure and total cholesterol. Notably, the patient has improved fasting glucose and HbA1c levels, now within normal ranges. Recommendations have shifted towards increased physical activity and monitoring of lipid levels."
+    },
+    {
+      "gender": "Female",
+      "key_flags": [
+        "Blood Pressure above range (131/71 mmHg)",
+        "Fasting Glucose above range (121 mg/dL)",
+        "HbA1c above range (5.9 %)"
+      ],
+      "latest_age": "46 years",
+      "patient_id": "PT-11268",
+      "patient_name": "Prakash Prasad",
+      "source_file": "PT-11268.docx",
+      "summary_text": "Prakash Prasad's health trajectory shows a worsening trend in weight and BMI, with a significant increase from 55 kg and a BMI of 21.2 in 2023 to 93 kg and a BMI of 31.1 in 2024, before slightly improving to 54.5 kg and a BMI of 23 in 2025. Blood pressure readings have remained above range across visits, with the most recent being 131/71 mmHg. Key labs indicate elevated fasting glucose and HbA1c levels in the most recent visit, both above range. Physician recommendations have emphasized lifestyle modifications consistently across visits."
+    },
+    {
+      "gender": "Female",
+      "key_flags": [
+        "Total cholesterol above range (219 mg/dL)",
+        "Fasting glucose above range (122 mg/dL)",
+        "BMI below range (16.1)",
+        "Vitamin D below range (28 ng/mL)",
+        "Blood pressure above range (130/76 mmHg)"
+      ],
+      "latest_age": "27 years",
+      "patient_id": "PT-11407",
+      "patient_name": "Nisha Krishnan",
+      "source_file": "PT-11407.docx",
+      "summary_text": "Nisha Krishnan's health trajectory shows an overall improving trend in weight and BMI, transitioning from obesity to a normal BMI over the visits. However, her blood pressure remains above the normal range in the most recent visit, and she has developed elevated total cholesterol and fasting glucose levels. Notably, her vitamin D levels are below range in the latest visit, indicating a need for further attention."
+    },
+    {
+      "gender": "Male",
+      "key_flags": [
+        "Total cholesterol above range (205 mg/dL)",
+        "LDL cholesterol above range (143 mg/dL)",
+        "Fasting glucose above range (102 mg/dL)",
+        "Vitamin D below range (28 ng/mL)"
+      ],
+      "latest_age": "32 years",
+      "patient_id": "PT-11495",
+      "patient_name": "Ananya Iyer",
+      "source_file": "PT-11495.docx",
+      "summary_text": "The patient's health trajectory shows a worsening trend in weight/BMI and blood pressure over the visits. In the most recent visit (2025), the patient has a BMI of 30.1 (Obese) and blood pressure of 128/81 mmHg, both above the recommended range. Key labs indicate total cholesterol at 205 mg/dL and LDL cholesterol at 143 mg/dL, both above range, while fasting glucose is also above range at 102 mg/dL. Physician notes reflect ongoing joint stiffness and recommendations include increased physical activity and annual screenings."
+    },
+    {
+      "gender": "Female",
+      "key_flags": [
+        "Triglycerides above range (169 mg/dL)",
+        "Fasting Glucose above range (109 mg/dL)",
+        "HbA1c above range (6 %)"
+      ],
+      "latest_age": "59 years",
+      "patient_id": "PT-11655",
+      "patient_name": "Rohan Thomas",
+      "source_file": "PT-11655.docx",
+      "summary_text": "Rohan Thomas has shown a stable trend in weight/BMI, with a decrease in weight from 67 kg to 62.3 kg and a BMI that remains within the normal range. Blood pressure has improved from above range to in range by the 2025 visit. However, key lab results indicate persistent elevations in triglycerides, fasting glucose, and HbA1c across visits, with LDL cholesterol also decreasing but remaining above range in the most recent visit. Physician notes reflect a slight elevation in lab parameters in 2023, with no significant changes noted by 2025."
+    },
+    {
+      "gender": "Male",
+      "key_flags": [
+        "Blood pressure above range (132/74 mmHg)",
+        "LDL cholesterol above range (94 mg/dL)",
+        "Fasting glucose above range (111 mg/dL)",
+        "Vitamin D below range (27 ng/mL)"
+      ],
+      "latest_age": "35 years",
+      "patient_id": "PT-12180",
+      "patient_name": "Vijay Rao",
+      "source_file": "PT-12180.docx",
+      "summary_text": "Vijay Rao's health trajectory shows a worsening trend in weight and BMI over the visits, remaining underweight with a BMI of 17.8 in the most recent visit. Blood pressure has fluctuated, with the latest reading at 132/74 mmHg, which is above range. Key lab results indicate LDL cholesterol remains above range at 94 mg/dL, while fasting glucose is also above range at 111 mg/dL. Physician notes reflect ongoing concerns about dietary adjustments and the need for follow-up on lab parameters."
+    },
+    {
+      "gender": "Female",
+      "key_flags": [
+        "LDL cholesterol above range (147 mg/dL)",
+        "Blood pressure above range (112/83 mmHg)",
+        "Respiratory rate above range (19 /min)"
+      ],
+      "latest_age": "39 years",
+      "patient_id": "PT-12188",
+      "patient_name": "Naveen Varma",
+      "source_file": "PT-12188.docx",
+      "summary_text": "The patient's health trajectory shows an overall improvement in weight/BMI, with a decrease from an overweight BMI of 26.5 in 2023 to a normal BMI of 24.3 in 2025. Blood pressure has fluctuated, remaining above the normal range in the most recent visit at 112/83 mmHg. Key labs indicate a significant improvement in glucose levels, with fasting glucose dropping from 117 mg/dL in 2024 to 83 mg/dL in 2025, and HbA1c improving from 6.3% to 5.4%. However, LDL cholesterol remains above range at 147 mg/dL in the latest visit."
+    },
+    {
+      "gender": "Female",
+      "key_flags": [
+        "Blood pressure above range (117/86 mmHg)",
+        "Total cholesterol above range (217 mg/dL)",
+        "LDL cholesterol above range (139 mg/dL)",
+        "Fasting glucose above range (117 mg/dL)",
+        "HbA1c above range (5.8%)"
+      ],
+      "latest_age": "27 years",
+      "patient_id": "PT-12764",
+      "patient_name": "Padma Shetty",
+      "source_file": "PT-12764.docx",
+      "summary_text": "The patient's health trajectory shows an overall worsening trend in weight/BMI and blood pressure over the visits. In the most recent visit (2025), the patient has a BMI of 23 (normal) but blood pressure is above range at 117/86 mmHg. Key labs show total cholesterol at 217 mg/dL, LDL cholesterol at 139 mg/dL, fasting glucose at 117 mg/dL, and HbA1c at 5.8%, all above range. Physician notes indicate routine physical findings without significant issues, with recommendations for lifestyle maintenance."
+    },
+    {
+      "gender": "Female",
+      "key_flags": [
+        "BMI above range (25.2)",
+        "Blood pressure above range (127/79 mmHg)",
+        "Triglycerides above range (178 mg/dL)",
+        "Fasting glucose above range (112 mg/dL)"
+      ],
+      "latest_age": "49 years",
+      "patient_id": "PT-12945",
+      "patient_name": "Divya Singh",
+      "source_file": "PT-12945.docx",
+      "summary_text": "Divya Singh's health trajectory shows a worsening trend in weight and BMI, with her weight increasing from 79.5 kg in 2023 to 63 kg in 2025, and BMI fluctuating between overweight and obese categories. Blood pressure has also remained above the normal range in the most recent visit. Key lab results indicate triglycerides and fasting glucose levels are above range in the latest visit, although total cholesterol has improved to within range. Physician notes reflect a focus on lifestyle adjustments and routine monitoring."
+    },
+    {
+      "gender": "Male",
+      "key_flags": [
+        "BMI above range (32.5)",
+        "Blood pressure above range (126/92 mmHg)",
+        "Total cholesterol above range (213 mg/dL)",
+        "Triglycerides above range (168 mg/dL)"
+      ],
+      "latest_age": "50 years",
+      "patient_id": "PT-13183",
+      "patient_name": "Pooja Verma",
+      "source_file": "PT-13183.docx",
+      "summary_text": "Over the course of three annual visits, the patient's weight and BMI have shown a worsening trend, with BMI increasing from 26.9 (Overweight) to 28.9 (Overweight). Blood pressure has fluctuated but remains above the normal range, with the most recent reading at 124/71 mmHg. Notably, total cholesterol was above range at 213 mg/dL in the 2024 visit but improved to 159 mg/dL in 2025, while HbA1c levels improved to in range at 5.4% in 2025. Physician notes indicate stable health overall, with recommendations to monitor blood pressure and continue current health practices."
+    },
+    {
+      "gender": "Male",
+      "key_flags": [
+        "LDL cholesterol above range (153 mg/dL)",
+        "Blood pressure above range (107/87 mmHg)",
+        "Vitamin D below range (26 ng/mL)"
+      ],
+      "latest_age": "46 years",
+      "patient_id": "PT-13606",
+      "patient_name": "Kavya Chandran",
+      "source_file": "PT-13606.docx",
+      "summary_text": "The patient's health trajectory shows an overall worsening trend in weight/BMI and blood pressure over the visits. The most recent visit indicates a BMI of 21.7 (Normal) but a blood pressure of 107/87 mmHg (above range) and LDL cholesterol at 153 mg/dL (above range). Physician notes highlight a slight elevation in lab parameters with recommendations for dietary adjustments and follow-up."
+    },
+    {
+      "gender": "Female",
+      "key_flags": [
+        "BMI above range (31.8)",
+        "Blood pressure above range (127/69 mmHg)",
+        "Fasting glucose above range (109 mg/dL)"
+      ],
+      "latest_age": "43 years",
+      "patient_id": "PT-14035",
+      "patient_name": "Geetha Kumar",
+      "source_file": "PT-14035.docx",
+      "summary_text": "Geetha Kumar's health trajectory shows a worsening trend in weight/BMI, with her BMI moving from normal to obese over the visits. Blood pressure has fluctuated, with the most recent reading above the normal range. Key labs indicate that triglycerides were above range in the 2023 visit, but improved to within range by 2025, while fasting glucose is now above range. Physician notes reflect ongoing concerns with weight and blood pressure management, with recommendations for dietary adjustments and follow-up monitoring."
+    },
+    {
+      "gender": "Female",
+      "key_flags": [
+        "LDL cholesterol above range (135 mg/dL)",
+        "HDL cholesterol below range (36 mg/dL)",
+        "Vitamin D below range (22 ng/mL)"
+      ],
+      "latest_age": "50 years",
+      "patient_id": "PT-14447",
+      "patient_name": "Meera Desai",
+      "source_file": "PT-14447.docx",
+      "summary_text": "Meera Desai's health trajectory shows an overall worsening trend in weight/BMI and blood pressure across the visits. In 2023, her BMI was classified as obese, and blood pressure was above range; by 2025, her BMI improved to overweight but blood pressure remained elevated. Currently, her LDL cholesterol is above range, and HDL cholesterol is below range. Physician notes indicate a need for dietary adjustments and follow-up on lipid levels."
+    },
+    {
+      "gender": "Female",
+      "key_flags": [
+        "HbA1c above range (6.1 %)",
+        "HDL cholesterol below range (39 mg/dL)"
+      ],
+      "latest_age": "57 years",
+      "patient_id": "PT-14720",
+      "patient_name": "Anand Nair",
+      "source_file": "PT-14720.docx",
+      "summary_text": "Across the visits from 2023 to 2025, the patient's weight and BMI showed a significant improvement, decreasing from 82.6 kg and a BMI of 27.6 (overweight) to 55.5 kg and a BMI of 19.2 (normal). Blood pressure improved from above range in 2024 to in range in 2025. However, fasting glucose and HbA1c levels remain above range in the most recent visit, indicating a need for continued monitoring. Physician notes reflect consistent recommendations for lifestyle modifications and monitoring."
+    },
+    {
+      "gender": "Male",
+      "key_flags": [
+        "BMI above range (29.7)",
+        "Fasting Glucose above range (119 mg/dL)",
+        "HbA1c above range (6.4 %)",
+        "Hemoglobin below range (11.7 g/dL)",
+        "HDL Cholesterol below range (37 mg/dL)"
+      ],
+      "latest_age": "24 years",
+      "patient_id": "PT-14911",
+      "patient_name": "Arjun Subramaniam",
+      "source_file": "PT-14911.docx",
+      "summary_text": "Over the course of three annual visits, Arjun Subramaniam has shown a worsening trend in BMI, moving from overweight to a higher overweight category. Blood pressure has fluctuated but is currently in range. Key labs indicate elevated fasting glucose and HbA1c levels in the most recent visit, suggesting potential concerns with glucose management. Physician notes reflect a focus on stress management and sleep patterns in the latest visit."
+    },
+    {
+      "gender": "Male",
+      "key_flags": [
+        "BMI below range (17.4)",
+        "Blood pressure above range (121/88 mmHg)",
+        "Total cholesterol above range (207 mg/dL)",
+        "Triglycerides above range (158 mg/dL)"
+      ],
+      "latest_age": "32 years",
+      "patient_id": "PT-15088",
+      "patient_name": "Kiran Das",
+      "source_file": "PT-15088.docx",
+      "summary_text": "Kiran Das has shown a significant improvement in weight and BMI over the course of three annual visits, decreasing from 92.7 kg and a BMI of 28.6 (overweight) in 2023 to 60.1 kg and a BMI of 17.4 (underweight) in 2025. Blood pressure has fluctuated, with the most recent reading at 121/88 mmHg, which is above the recommended range. Key lab results indicate total cholesterol levels have remained above range at 207 mg/dL in the latest visit, while LDL cholesterol is now within range at 78 mg/dL. Physician notes have shifted from advising on joint stiffness to addressing seasonal allergies, with recommendations focusing on maintaining a healthy lifestyle."
+    },
+    {
+      "gender": "Female",
+      "key_flags": [
+        "BMI above range (33.1)",
+        "Blood pressure above range (114/88 mmHg)",
+        "LDL cholesterol above range (155 mg/dL)",
+        "Fasting glucose above range (106 mg/dL)",
+        "HbA1c above range (6.1 %)",
+        "Vitamin D below range (19 ng/mL)"
+      ],
+      "latest_age": "39 years",
+      "patient_id": "PT-15566",
+      "patient_name": "Sanjay Joshi",
+      "source_file": "PT-15566.docx",
+      "summary_text": "The patient's health trajectory shows a worsening trend in weight/BMI and blood pressure over the visits. In the most recent visit (January 2025), the patient has a BMI of 33.1 (Obese) and blood pressure of 114/88 mmHg (above range). Key labs indicate LDL cholesterol at 155 mg/dL (above range), fasting glucose at 106 mg/dL (above range), and HbA1c at 6.1% (above range). Physician notes reflect concerns about joint stiffness and recommendations for light stretching."
+    },
+    {
+      "gender": "Male",
+      "key_flags": [
+        "LDL cholesterol above range (152 mg/dL)",
+        "Triglycerides above range (151 mg/dL)",
+        "Fasting glucose above range (104 mg/dL)",
+        "Blood pressure above range (137/87 mmHg)"
+      ],
+      "latest_age": "41 years",
+      "patient_id": "PT-15958",
+      "patient_name": "Vikram Gupta",
+      "source_file": "PT-15958.docx",
+      "summary_text": "Vikram Gupta's health trajectory shows an overall improvement in weight and BMI, decreasing from obesity (BMI 35.6) in 2023 to normal weight (BMI 21) in 2025. However, blood pressure remains above range at 137/87 mmHg in the latest visit. Key lab results indicate persistent elevations in LDL cholesterol (152 mg/dL) and triglycerides (151 mg/dL), while fasting glucose has improved but is still above range (104 mg/dL). Physician notes highlight stable fitness markers, with ongoing recommendations for vitamin D supplementation and monitoring of blood pressure."
+    },
+    {
+      "gender": "Female",
+      "key_flags": [
+        "Total cholesterol above range (203 mg/dL)",
+        "Triglycerides above range (159 mg/dL)"
+      ],
+      "latest_age": "60 years",
+      "patient_id": "PT-16088",
+      "patient_name": "Ravi Nambiar",
+      "source_file": "PT-16088.docx",
+      "summary_text": "Ravi Nambiar's health trajectory shows an overall improvement in weight and blood pressure over the visits, with her BMI remaining in the normal range. However, in the most recent visit, total cholesterol is above range, and she has elevated triglycerides. Physician notes indicate occasional stress and sleep issues, with recommendations to increase physical activity and monitor blood pressure."
+    },
+    {
+      "gender": "Female",
+      "key_flags": [
+        "Total cholesterol above range (204 mg/dL)"
+      ],
+      "latest_age": "60 years",
+      "patient_id": "PT-16343",
+      "patient_name": "Karthik Bose",
+      "source_file": "PT-16343.docx",
+      "summary_text": "Over the course of three annual visits, Karthik Bose's weight and BMI have shown a worsening trend, increasing from 76.1 kg and a BMI of 25.7 (Overweight) in 2023 to 80.9 kg and a BMI of 33.2 (Obese) in 2025. Blood pressure improved from above range in 2023 to in range in 2024, but remains above range again in 2025. Notably, in the most recent visit, total cholesterol is above range (204 mg/dL), and hemoglobin (13 g/dL) and vitamin D (34 ng/mL) are now in range after being below range in the previous visit."
+    },
+    {
+      "gender": "Male",
+      "key_flags": [
+        "Blood pressure above range (125/73 mmHg)"
+      ],
+      "latest_age": "62 years",
+      "patient_id": "PT-16511",
+      "patient_name": "Lakshmi Rajan",
+      "source_file": "PT-16511.docx",
+      "summary_text": "Over the course of three annual visits, the patient's weight and BMI have shown a fluctuating trend, with a decrease from 83.9 kg and a BMI of 35.8 in 2023 to 79.2 kg and a BMI of 32.1 in 2024, followed by an increase to 94 kg and a BMI of 33.3 in 2025. Blood pressure readings have worsened, moving from in-range to above range in the most recent visit (125/73 mmHg). Notably, LDL cholesterol was above range in the 2024 visit (154 mg/dL) but improved to in-range (93 mg/dL) in 2025. Physician notes indicated stable health overall in 2023, but by 2024, the patient reported stress and sleep issues, leading to lifestyle recommendations."
+    },
+    {
+      "gender": "Female",
+      "key_flags": [
+        "LDL cholesterol above range (146 mg/dL)",
+        "Triglycerides above range (185 mg/dL)",
+        "Fasting glucose above range (104 mg/dL)",
+        "HbA1c above range (6.3%)"
+      ],
+      "latest_age": "50 years",
+      "patient_id": "PT-17394",
+      "patient_name": "Swathi Sharma",
+      "source_file": "PT-17394.docx",
+      "summary_text": "Swathi Sharma's health trajectory shows an overall worsening trend in key metrics over the visits. While her BMI improved from 26.6 (overweight) to 23.9 (normal) by 2025, her blood pressure fluctuated, reaching 142/82 mmHg in the most recent visit. Key labs indicate current elevations with LDL cholesterol at 146 mg/dL, triglycerides at 185 mg/dL, fasting glucose at 104 mg/dL, and HbA1c at 6.3%. Physician notes highlight stress management discussions and recommendations for monitoring blood pressure and considering Vitamin D supplementation."
+    },
+    {
+      "gender": "Male",
+      "key_flags": [
+        "BMI above range (38.4)",
+        "Triglycerides above range (174 mg/dL)",
+        "Fasting glucose above range (108 mg/dL)"
+      ],
+      "latest_age": "52 years",
+      "patient_id": "PT-17469",
+      "patient_name": "Priya Mishra",
+      "source_file": "PT-17469.docx",
+      "summary_text": "Priya Mishra's health trajectory shows an overall worsening trend in weight and BMI, with the most recent visit indicating obesity (BMI 38.4). Blood pressure has improved to within the normal range (113/68 mmHg), while total cholesterol was previously above range (217 mg/dL) but is now in range (155 mg/dL). Notably, fasting glucose has risen to above range (108 mg/dL) in the latest visit, and the physician noted ongoing work-related stress and sleep issues."
+    },
+    {
+      "gender": "Female",
+      "key_flags": [
+        "Total cholesterol above range (223 mg/dL)",
+        "Blood pressure above range (141/80 mmHg)",
+        "Fasting glucose above range (114 mg/dL)",
+        "Temperature above range (99.1 \u00b0F)"
+      ],
+      "latest_age": "50 years",
+      "patient_id": "PT-17677",
+      "patient_name": "Anitha Pillai",
+      "source_file": "PT-17677.docx",
+      "summary_text": "The patient's health trajectory shows a worsening trend in blood pressure and cholesterol levels over the visits. In the most recent visit (2025), the patient has a blood pressure reading of 141/80 mmHg, total cholesterol at 223 mg/dL, and fasting glucose at 114 mg/dL, all above range. Physician notes indicate stable health overall, but recommendations include reducing sodium and processed sugar intake."
+    },
+    {
+      "gender": "Female",
+      "key_flags": [
+        "Total cholesterol above range (220 mg/dL)",
+        "LDL cholesterol above range (144 mg/dL)",
+        "HbA1c above range (5.8%)",
+        "Vitamin D below range (22 ng/mL)"
+      ],
+      "latest_age": "51 years",
+      "patient_id": "PT-17913",
+      "patient_name": "Suresh Reddy",
+      "source_file": "PT-17913.docx",
+      "summary_text": "Over the course of the visits, the patient's weight and BMI have shown a worsening trend, with the most recent BMI at 29.2 (Overweight). Blood pressure has fluctuated, with the latest reading at 135/82 mmHg (above range). Key lab results indicate total cholesterol and LDL cholesterol are currently above range, while HbA1c is also above range at 5.8%. Physician notes reflect stable health overall, with recommendations for vitamin D supplementation and continued monitoring of lipid levels."
+    },
+    {
+      "gender": "Female",
+      "key_flags": [
+        "BMI above range (27.5)",
+        "Blood pressure above range (140/85 mmHg)",
+        "LDL cholesterol above range (136 mg/dL)",
+        "Fasting glucose above range (115 mg/dL)",
+        "HbA1c above range (6.3%)"
+      ],
+      "latest_age": "27 years",
+      "patient_id": "PT-18573",
+      "patient_name": "Manoj Bhat",
+      "source_file": "PT-18573.docx",
+      "summary_text": "The patient's health trajectory shows a worsening trend in weight/BMI and blood pressure over the visits. In the most recent visit (2025), the patient has a BMI of 27.5 (above range), blood pressure of 140/85 mmHg (above range), LDL cholesterol of 136 mg/dL (above range), fasting glucose of 115 mg/dL (above range), and HbA1c of 6.3% (above range). Physician notes indicate slight elevations in lab parameters and recommend dietary adjustments and increased physical activity."
+    },
+    {
+      "gender": "Male",
+      "key_flags": [
+        "Total cholesterol above range (208 mg/dL)",
+        "HbA1c above range (6.2 %)"
+      ],
+      "latest_age": "40 years",
+      "patient_id": "PT-18780",
+      "patient_name": "Deepak Menon",
+      "source_file": "PT-18780.docx",
+      "summary_text": "Over the course of three annual visits, Deepak Menon's health trajectory shows a worsening trend in weight/BMI, with a significant drop to underweight status in 2024 before stabilizing in 2025. Blood pressure has remained above the normal range in all visits, with a notable increase in 2025. Key lab results show fluctuating cholesterol levels, with total cholesterol above range in 2025, and HbA1c levels have increased to above range in the most recent visit, indicating potential concerns regarding glucose control."
+    },
+    {
+      "gender": "Female",
+      "key_flags": [
+        "Total cholesterol above range (218 mg/dL)",
+        "Fasting glucose above range (119 mg/dL)",
+        "HbA1c above range (6.2 %)"
+      ],
+      "latest_age": "56 years",
+      "patient_id": "PT-19194",
+      "patient_name": "Shalini Chatterjee",
+      "source_file": "PT-19194.docx",
+      "summary_text": "Shalini Chatterjee's health trajectory shows significant improvement in weight and BMI over the visits, with her BMI decreasing from 38.2 (Obese) in 2023 to 20.7 (Normal) in 2025. Blood pressure has fluctuated, with a recent reading of 122/91 mmHg noted as above range. Key lab results show total cholesterol above range at 218 mg/dL in the latest visit, while fasting glucose and HbA1c are also above range at 119 mg/dL and 6.2%, respectively. Physician notes indicate stable fitness markers and continued recommendations for increased physical activity."
+    },
+    {
+      "gender": "Female",
+      "key_flags": [
+        "BMI above range (25.6)",
+        "Blood Pressure above range (108/90 mmHg)",
+        "Fasting Glucose above range (117 mg/dL)"
+      ],
+      "latest_age": "25 years",
+      "patient_id": "PT-19545",
+      "patient_name": "Sneha Mehta",
+      "source_file": "PT-19545.docx",
+      "summary_text": "Over the course of three annual visits, Sneha Mehta's weight and BMI have shown an upward trend, with her BMI moving from normal to overweight status. Blood pressure improved from above range to in range, while fasting glucose levels have fluctuated, remaining above range in the most recent visit. Notably, LDL cholesterol decreased to within range by the 2025 visit, and HbA1c improved significantly to in range."
+    },
+    {
+      "gender": "Male",
+      "key_flags": [
+        "BMI above range (26.7)",
+        "Blood pressure above range (137/77 mmHg)",
+        "Fasting glucose above range (102 mg/dL)",
+        "HbA1c above range (6 %)",
+        "Vitamin D below range (21 ng/mL)"
+      ],
+      "latest_age": "62 years",
+      "patient_id": "PT-19784",
+      "patient_name": "Ramesh Pandey",
+      "source_file": "PT-19784.docx",
+      "summary_text": "Ramesh Pandey's health trajectory shows a worsening trend in weight/BMI and blood pressure over the visits. In the most recent visit (2025), his BMI is above range at 26.7, and blood pressure remains above range at 137/77 mmHg. Key labs show fasting glucose and HbA1c levels are above range, while hemoglobin is now in range after being below range in the previous visit. Physician notes indicate good general health but recommend increased physical activity."
+    },
+    {
+      "gender": "Male",
+      "key_flags": [
+        "Total cholesterol above range (205 mg/dL)",
+        "LDL cholesterol above range (132 mg/dL)",
+        "Triglycerides above range (160 mg/dL)",
+        "Fasting glucose above range (106 mg/dL)",
+        "HbA1c above range (5.9 %)"
+      ],
+      "latest_age": "63 years",
+      "patient_id": "PT-20417",
+      "patient_name": "Rahul Mehta",
+      "source_file": "PT-20417.docx",
+      "summary_text": "Over the course of three annual visits, Rahul Mehta's health trajectory shows initial worsening followed by improvement. His weight increased from 88 kg to 91 kg, then decreased to 86.5 kg, with BMI fluctuating from overweight to obese and back to overweight. Blood pressure improved from stage 2 hypertension to borderline high. Key labs indicate persistent issues with cholesterol and glucose levels, although there are signs of improvement in lipids and HbA1c by the latest visit. Current concerns include total cholesterol, LDL cholesterol, triglycerides, fasting glucose, and HbA1c remaining above range."
+    }
+  ],
+  "summary_errors": []
+}

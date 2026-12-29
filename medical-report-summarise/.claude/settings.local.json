@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cp \"C:/Users/DELL/.claude/plans/pls-save-this-design-spicy-volcano.md\" \"C:/Claude/job-finder-agent/DESIGN.md\")",
+      "Read(//c/Claude/job-finder-agent/**)"
+    ]
+  }
+}

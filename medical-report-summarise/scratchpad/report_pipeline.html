@@ -1,0 +1,413 @@
+<title>Report Pipeline</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F2F6F4;
+    --surface: #FFFFFF;
+    --surface-2: #E7EFEB;
+    --border: #CFDBD5;
+    --ink: #1A2420;
+    --ink-muted: #5C6E66;
+    --accent: #245A72;
+    --accent-soft: #DCEAEF;
+    --det: #3B7D5A;
+    --det-soft: #DFEEE4;
+    --llm: #A6791F;
+    --llm-soft: #F3E7CB;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #10171A;
+      --surface: #16201F;
+      --surface-2: #1C2926;
+      --border: #2B3A36;
+      --ink: #E7EFEA;
+      --ink-muted: #93A69D;
+      --accent: #7BC0DA;
+      --accent-soft: #1B3641;
+      --det: #7BC79C;
+      --det-soft: #1C3628;
+      --llm: #E3C066;
+      --llm-soft: #3A2E14;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #10171A;
+    --surface: #16201F;
+    --surface-2: #1C2926;
+    --border: #2B3A36;
+    --ink: #E7EFEA;
+    --ink-muted: #93A69D;
+    --accent: #7BC0DA;
+    --accent-soft: #1B3641;
+    --det: #7BC79C;
+    --det-soft: #1C3628;
+    --llm: #E3C066;
+    --llm-soft: #3A2E14;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  }
+  .page {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 48px 24px 64px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+  .eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0;
+  }
+  h1 {
+    font-family: 'IBM Plex Mono', monospace;
+    font-weight: 600;
+    font-size: clamp(28px, 4vw, 36px);
+    margin: 6px 0 0;
+    text-wrap: balance;
+    letter-spacing: -0.01em;
+  }
+  .intro {
+    max-width: 66ch;
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--ink);
+  }
+  .intro code, .inline-code {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.92em;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 0.05em 0.35em;
+  }
+
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .fact {
+    background: var(--surface);
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .fact .k {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+  .fact .v {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  figure {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .diagram-scroll {
+    overflow-x: auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 12px;
+  }
+  .diagram-scroll svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-width: 640px;
+  }
+  figcaption {
+    font-size: 13.5px;
+    color: var(--ink-muted);
+    line-height: 1.5;
+    max-width: 68ch;
+  }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: center;
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    padding: 12px 16px;
+    background: var(--surface-2);
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+  .legend-item { display: flex; align-items: center; gap: 7px; }
+  .legend-dot { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+  .legend-dot.det { background: var(--det); }
+  .legend-dot.llm { background: var(--llm); }
+  .legend-line { width: 22px; height: 0; border-top: 1.6px solid var(--ink-muted); flex: none; }
+  .legend-line.dashed { border-top-style: dashed; }
+
+  .note {
+    max-width: 68ch;
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: var(--ink);
+    border-left: 3px solid var(--accent);
+    padding: 4px 0 4px 16px;
+  }
+  .note strong { color: var(--ink); }
+
+  /* SVG element styles (SVG is inline in the page, so page CSS reaches it) */
+  .edge { stroke: var(--ink-muted); stroke-width: 1.6; fill: none; }
+  .edge-dashed { stroke-dasharray: 4 4; }
+  .arrowhead { fill: var(--ink-muted); }
+  .node-rect { fill: var(--surface); stroke: var(--border); stroke-width: 1.3; }
+  .node-rect-accent { stroke: var(--accent); stroke-width: 1.6; fill: var(--accent-soft); }
+  .container-rect { fill: none; stroke: var(--accent); stroke-width: 1.3; stroke-dasharray: 2 3; }
+  .node-title { font-family: 'IBM Plex Mono', monospace; font-size: 12.6px; font-weight: 600; fill: var(--ink); }
+  .node-sub { font-family: 'IBM Plex Sans', sans-serif; font-size: 10.6px; fill: var(--ink-muted); }
+  .node-line { font-family: 'IBM Plex Mono', monospace; font-size: 10.6px; fill: var(--ink); }
+  .container-label { font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; fill: var(--accent); letter-spacing: 0.02em; }
+  .edge-label { font-family: 'IBM Plex Sans', sans-serif; font-size: 10.3px; fill: var(--accent); }
+  .edge-label-bg { fill: var(--bg); }
+  .dot-det { fill: var(--det); }
+  .dot-llm { fill: var(--llm); }
+</style>
+
+<div class="page">
+  <div>
+    <p class="eyebrow">medical-report-summarise</p>
+    <h1>Report Pipeline</h1>
+  </div>
+
+  <p class="intro">
+    A browser uploads a batch of annual check-up <span class="inline-code">.docx</span> files to a
+    Flask app, which hands the folder to an MCP server over HTTP. The MCP server parses the reports
+    deterministically, narrates them through two rounds of parallel OpenAI calls, and renders two
+    PDFs — one per-patient, one per age band. Numbers on the diagram mark the order of each hop.
+  </p>
+
+  <div class="facts">
+    <div class="fact"><span class="k">Ports</span><span class="v">5001 Flask · 8766 MCP</span></div>
+    <div class="fact"><span class="k">Transport</span><span class="v">MCP streamable-http</span></div>
+    <div class="fact"><span class="k">Parallelism</span><span class="v">ThreadPoolExecutor, ≤6</span></div>
+    <div class="fact"><span class="k">Model</span><span class="v">gpt-4o-mini (OPENAI_MODEL)</span></div>
+  </div>
+
+  <figure>
+    <div class="diagram-scroll">
+      <svg viewBox="0 0 820 1060" role="img" aria-label="Sequence diagram: a browser uploads .docx files to Flask app.py on port 5001, which calls an MCP server (mcp_server.py, streamable-http on port 8766). The MCP server runs collect_report_data (deterministic docx parsing), then provide_summary (OpenAI calls per patient and per age band, plus Python-computed aggregate stats), then create_documents (renders two PDFs). The MCP server returns the payload to Flask, which writes the PDFs, deletes the temp upload folder, and responds to the browser with download links.">
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" class="arrowhead"></path>
+          </marker>
+        </defs>
+
+        <!-- Main spine: Browser -->
+        <rect x="40" y="30" width="360" height="70" rx="8" class="node-rect"></rect>
+        <text x="60" y="60" class="node-title">Browser (client)</text>
+        <text x="60" y="78" class="node-sub">selects .docx files, POSTs the batch</text>
+
+        <!-- edge 1 -->
+        <line x1="220" y1="100" x2="220" y2="170" class="edge" marker-end="url(#arrow)"></line>
+        <rect x="228" y="115" width="150" height="30" class="edge-label-bg"></rect>
+        <text x="230" y="127" class="edge-label">1 · POST /api/generate</text>
+        <text x="230" y="140" class="edge-label">(multipart .docx)</text>
+
+        <!-- Flask in -->
+        <rect x="40" y="170" width="360" height="90" rx="8" class="node-rect"></rect>
+        <text x="60" y="194" class="node-title">app.py — Flask (:5001)</text>
+        <text x="60" y="210" class="node-sub">/api/generate</text>
+        <text x="60" y="226" class="node-sub">saves uploads, calls the MCP server,</text>
+        <text x="60" y="240" class="node-sub">deletes the temp folder in a finally block</text>
+
+        <!-- uploads temp branch -->
+        <rect x="470" y="182" width="300" height="64" rx="8" class="node-rect"></rect>
+        <text x="486" y="200" class="node-line">generated/uploads/&lt;request_id&gt;/</text>
+        <text x="486" y="216" class="node-sub">temporary — one folder per request</text>
+        <text x="486" y="232" class="node-sub">removed once the response is built</text>
+
+        <line x1="400" y1="198" x2="470" y2="198" class="edge" marker-end="url(#arrow)"></line>
+        <rect x="405" y="184" width="82" height="14" class="edge-label-bg"></rect>
+        <text x="405" y="194" class="edge-label">2 · save files</text>
+
+        <line x1="470" y1="228" x2="400" y2="228" class="edge edge-dashed" marker-end="url(#arrow)"></line>
+        <rect x="405" y="234" width="122" height="14" class="edge-label-bg"></rect>
+        <text x="405" y="244" class="edge-label">12 · delete (finally)</text>
+
+        <!-- edge 3 -->
+        <line x1="220" y1="260" x2="220" y2="330" class="edge" marker-end="url(#arrow)"></line>
+        <rect x="228" y="272" width="220" height="30" class="edge-label-bg"></rect>
+        <text x="230" y="285" class="edge-label">3 · call_tool generate_medical_summaries</text>
+        <text x="230" y="299" class="edge-label">(HTTP :8766)</text>
+
+        <!-- MCP container -->
+        <rect x="40" y="330" width="360" height="420" rx="10" class="container-rect"></rect>
+        <text x="60" y="354" class="container-label">mcp_server.py — streamable-http :8766</text>
+
+        <!-- C1 collect_report_data -->
+        <rect x="60" y="372" width="320" height="64" rx="7" class="node-rect"></rect>
+        <text x="76" y="390" class="node-title">collect_report_data()</text>
+        <text x="76" y="404" class="node-sub">agent/docx_parser.py</text>
+        <circle cx="80" cy="418" r="3.5" class="dot-det"></circle>
+        <text x="90" y="422" class="node-sub">deterministic — parses, flags out-of-range</text>
+
+        <!-- edge 4 -->
+        <line x1="220" y1="436" x2="220" y2="470" class="edge" marker-end="url(#arrow)"></line>
+        <rect x="228" y="446" width="90" height="14" class="edge-label-bg"></rect>
+        <text x="230" y="456" class="edge-label">4 · patients[]</text>
+
+        <!-- C2 provide_summary -->
+        <rect x="60" y="470" width="320" height="140" rx="7" class="node-rect"></rect>
+        <text x="76" y="490" class="node-title">provide_summary()</text>
+        <text x="76" y="504" class="node-sub">agent/summarizer.py</text>
+        <circle cx="80" cy="524" r="3.5" class="dot-llm"></circle>
+        <text x="90" y="528" class="node-line">summary_text + key_flags — OpenAI</text>
+        <text x="90" y="540" class="node-sub">×1 per patient, parallel (≤6 workers)</text>
+        <circle cx="80" cy="554" r="3.5" class="dot-det"></circle>
+        <text x="90" y="558" class="node-line">aggregate stats — computed in Python</text>
+        <circle cx="80" cy="570" r="3.5" class="dot-llm"></circle>
+        <text x="90" y="574" class="node-line">trend_summary — OpenAI ×1 per band</text>
+        <text x="90" y="586" class="node-sub">parallel; stats fixed before the call</text>
+
+        <!-- edge 5 -->
+        <line x1="380" y1="524" x2="470" y2="524" class="edge" marker-end="url(#arrow)"></line>
+        <rect x="386" y="510" width="150" height="14" class="edge-label-bg"></rect>
+        <text x="388" y="520" class="edge-label">5 · OpenAI ×1/patient</text>
+
+        <!-- edge 7 -->
+        <line x1="380" y1="568" x2="470" y2="568" class="edge" marker-end="url(#arrow)"></line>
+        <rect x="386" y="571" width="140" height="14" class="edge-label-bg"></rect>
+        <text x="388" y="581" class="edge-label">7 · OpenAI ×1/band</text>
+
+        <!-- OpenAI box -->
+        <rect x="470" y="497" width="300" height="82" rx="8" class="node-rect node-rect-accent"></rect>
+        <text x="486" y="520" class="node-title">OpenAI API</text>
+        <text x="486" y="536" class="node-sub">gpt-4o-mini (OPENAI_MODEL)</text>
+        <text x="486" y="552" class="node-sub">the only external network boundary</text>
+        <text x="486" y="568" class="node-sub">in the pipeline</text>
+
+        <!-- edge 6 (elbow, dashed, to log) -->
+        <polyline points="380,524 440,524 440,642 470,642" class="edge edge-dashed" marker-end="url(#arrow)"></polyline>
+        <rect x="478" y="601" width="180" height="14" class="edge-label-bg"></rect>
+        <text x="480" y="611" class="edge-label">6 · append per patient</text>
+
+        <!-- summary log box -->
+        <rect x="470" y="616" width="300" height="55" rx="8" class="node-rect"></rect>
+        <text x="486" y="635" class="node-line">logs/summary_&lt;timestamp&gt;.log</text>
+        <text x="486" y="650" class="node-sub">one file per run, appended per patient</text>
+
+        <!-- edge 8 -->
+        <line x1="220" y1="610" x2="220" y2="646" class="edge" marker-end="url(#arrow)"></line>
+        <rect x="228" y="616" width="170" height="30" class="edge-label-bg"></rect>
+        <text x="230" y="628" class="edge-label">8 · patient_summaries +</text>
+        <text x="230" y="641" class="edge-label">age_band_summaries</text>
+
+        <!-- C3 create_documents -->
+        <rect x="60" y="646" width="320" height="64" rx="7" class="node-rect"></rect>
+        <text x="76" y="664" class="node-title">create_documents()</text>
+        <text x="76" y="678" class="node-sub">agent/pdf_writer.py</text>
+        <circle cx="80" cy="692" r="3.5" class="dot-det"></circle>
+        <text x="90" y="696" class="node-sub">deterministic — reportlab renders 2 PDFs</text>
+
+        <!-- edge 9 -->
+        <line x1="380" y1="678" x2="470" y2="678" class="edge" marker-end="url(#arrow)"></line>
+        <rect x="386" y="664" width="170" height="14" class="edge-label-bg"></rect>
+        <text x="388" y="674" class="edge-label">9 · write + base64-encode</text>
+
+        <!-- pdf mcp-side box -->
+        <rect x="470" y="646" width="300" height="64" rx="8" class="node-rect"></rect>
+        <text x="486" y="664" class="node-line">generated/*.pdf</text>
+        <text x="486" y="680" class="node-sub">MCP server's own copy —</text>
+        <text x="486" y="694" class="node-sub">also returned to Flask as base64</text>
+
+        <!-- edge 10 -->
+        <line x1="220" y1="750" x2="220" y2="800" class="edge" marker-end="url(#arrow)"></line>
+        <rect x="228" y="762" width="190" height="30" class="edge-label-bg"></rect>
+        <text x="230" y="774" class="edge-label">10 · return payload</text>
+        <text x="230" y="787" class="edge-label">(base64 PDFs + summaries)</text>
+
+        <!-- Flask out -->
+        <rect x="40" y="800" width="360" height="90" rx="8" class="node-rect"></rect>
+        <text x="60" y="824" class="node-title">app.py — decode &amp; respond</text>
+        <text x="60" y="840" class="node-sub">writes generated/*.pdf, deletes upload dir</text>
+        <text x="60" y="854" class="node-sub">same request, same asyncio.run() call</text>
+
+        <!-- edge 11 -->
+        <line x1="400" y1="832" x2="470" y2="832" class="edge" marker-end="url(#arrow)"></line>
+        <rect x="405" y="818" width="150" height="14" class="edge-label-bg"></rect>
+        <text x="405" y="828" class="edge-label">11 · decode → write</text>
+
+        <!-- pdf flask-side box -->
+        <rect x="470" y="800" width="300" height="64" rx="8" class="node-rect"></rect>
+        <text x="486" y="818" class="node-line">generated/*.pdf</text>
+        <text x="486" y="834" class="node-sub">app.py's copy — served via</text>
+        <text x="486" y="848" class="node-sub">/api/download/&lt;filename&gt;</text>
+
+        <!-- edge 13 -->
+        <line x1="220" y1="890" x2="220" y2="950" class="edge" marker-end="url(#arrow)"></line>
+        <rect x="228" y="902" width="190" height="30" class="edge-label-bg"></rect>
+        <text x="230" y="914" class="edge-label">13 · JSON response</text>
+        <text x="230" y="927" class="edge-label">(summaries + download URLs)</text>
+
+        <!-- Browser out -->
+        <rect x="40" y="950" width="360" height="80" rx="8" class="node-rect"></rect>
+        <text x="60" y="974" class="node-title">Browser</text>
+        <text x="60" y="990" class="node-sub">renders summaries, offers PDF links</text>
+        <text x="60" y="1004" class="node-sub">clicking a link fires step 14</text>
+
+        <!-- edge 14 return lane -->
+        <polyline points="400,990 430,990 430,845 400,845" class="edge edge-dashed" marker-end="url(#arrow)"></polyline>
+        <rect x="436" y="908" width="180" height="30" class="edge-label-bg"></rect>
+        <text x="438" y="920" class="edge-label">14 · GET /api/download/&lt;file&gt;</text>
+        <text x="438" y="933" class="edge-label">(separate request, later)</text>
+      </svg>
+    </div>
+    <figcaption>
+      The full request path for one <span class="inline-code">/api/generate</span> call: upload,
+      the three MCP tools chained by <span class="inline-code">generate_medical_summaries</span>,
+      two rounds of parallel OpenAI calls, and the two PDFs handed back to the browser.
+    </figcaption>
+  </figure>
+
+  <div class="legend">
+    <div class="legend-item"><span class="legend-dot det"></span> deterministic — no model call</div>
+    <div class="legend-item"><span class="legend-dot llm"></span> LLM call — one OpenAI request</div>
+    <div class="legend-item"><span class="legend-line"></span> function / network call</div>
+    <div class="legend-item"><span class="legend-line dashed"></span> filesystem write or lifecycle</div>
+  </div>
+
+  <p class="note">
+    <strong>Why the split.</strong> Everything tagged deterministic — parsing, out-of-range flagging
+    in <span class="inline-code">flag_out_of_range()</span>, and the age-band aggregate stats in
+    <span class="inline-code">_compute_aggregate_stats()</span> — runs in plain Python before any
+    model call, so the numbers printed in the final PDFs can't drift from what was actually in the
+    source reports. The model is only ever asked to narrate values it's handed, never to compute
+    them. <span class="inline-code">logs/app.log</span> records request metadata (counts, errors,
+    timings) for every run; <span class="inline-code">logs/summary_&lt;timestamp&gt;.log</span> is
+    the newer, per-run file that captures the actual patient summary text as it's produced.
+  </p>
+</div>
